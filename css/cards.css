@@ -73,3 +73,17 @@
   .post-grid{grid-template-columns:1fr;gap:26px;}
   .project-card{padding:22px;gap:16px;}
 }
+
+/* Editorial article and project layouts */
+.post-card,.project-card{border:0;border-radius:0;box-shadow:none;background:transparent!important;padding:0;transition:none}
+.post-card:hover,.project-card:hover{transform:none;box-shadow:none}
+.post-card:hover h3,.project-card:hover h3{text-decoration:underline}
+.post-card-photo{border-radius:0}
+.post-card-body{padding:14px 0 20px;border-bottom:1px solid #cbc9c1}
+.post-tag,.project-tag{border:0;border-radius:0;background:var(--sun)!important;padding:4px 8px}
+.project-card{border-top:1px solid #cbc9c1;padding:24px 0}
+.project-icon{border:0;border-radius:0;background:var(--sun)}
+#latestPostsGrid{grid-template-columns:1.5fr 1fr 1fr;align-items:start}
+#latestPostsGrid .post-card:first-child .post-card-photo{aspect-ratio:4/3}
+@media(max-width:920px){#latestPostsGrid{grid-template-columns:1fr 1fr}#latestPostsGrid .post-card:first-child{grid-column:1/-1}}
+@media(max-width:640px){#latestPostsGrid{grid-template-columns:1fr}}
