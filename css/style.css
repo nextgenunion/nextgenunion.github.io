@@ -84,6 +84,7 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;text-wrap:balance;}
 .hero-board::before{inset:15% -5% 12% 0;background:var(--navy);clip-path:polygon(0 9%,35% 4%,48% 12%,73% 0,100% 12%,97% 86%,67% 93%,42% 87%,9% 100%,3% 66%)}
 .hero-board::after{inset:2% 12% 22% 12%;background:var(--sun);clip-path:polygon(0 9%,56% 0,66% 22%,100% 15%,88% 43%,35% 51%,21% 34%)}
 .sticker{
+  touch-action:none;
   position:absolute;
   user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
   cursor:grab;
