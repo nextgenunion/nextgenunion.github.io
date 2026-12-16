@@ -61,7 +61,7 @@
 /* ---------- 2. Draggable stickers ----------
    Every .sticker inside a [data-board] can be dragged with a
    mouse or finger, or nudged with the arrow keys. Stickers stay
-   inside the nearest [data-bounds] area and the last one you
+   wherever you drag them, and the last one you
    touch comes to the front. Position is only kept until reload.
    Touch dragging begins directly on the photo. */
 (function(){
@@ -85,15 +85,7 @@
         el.style.setProperty('--x', ox + 'px');
         el.style.setProperty('--y', oy + 'px');
       }
-      function clampDelta(dx, dy){
-        const pad = 24;
-        const minDx = area.left + pad - rect0.left, maxDx = area.right - pad - rect0.right;
-        const minDy = area.top + pad - rect0.top,  maxDy = area.bottom - pad - rect0.bottom;
-        return [
-          Math.min(Math.max(dx, Math.min(minDx, 0)), Math.max(maxDx, 0)),
-          Math.min(Math.max(dy, Math.min(minDy, 0)), Math.max(maxDy, 0))
-        ];
-      }
+      function clampDelta(dx, dy){ return [dx, dy]; }
 
       function begin(e){
         dragging = true; moved = false;

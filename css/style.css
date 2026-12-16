@@ -66,7 +66,7 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;text-wrap:balance;}
 
 
 /* Each line fits the copy column, including when the page max width kicks in. */
-.hero{overflow:hidden;padding:clamp(40px,5vw,72px) 0}
+.hero{overflow:visible;padding:clamp(40px,5vw,72px) 0}
 .hero-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:4%;align-items:center}
 .hero-copy{container-type:inline-size;min-width:0}
 .hero-title{font-weight:900;font-size:min(6.35vw,76px);font-size:15.4cqi;text-transform:uppercase;letter-spacing:-.062em;line-height:.94}
