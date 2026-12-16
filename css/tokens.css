@@ -18,13 +18,13 @@
   color-scheme: light only;
 
   /* Colors */
-  --blue:#2B3AFF;      /* ultramarine: hero, CTA, primary buttons */
+  --blue:#15172e;      /* ink */
   --blue-deep:#1F2BD1;
   --sun:#FFD43B;       /* yellow: highlights, ticker, stickers */
   --pink:#FF7EB6;      /* bubblegum */
   --mint:#8CF0C6;
-  --navy:#0E1038;      /* text + outlines */
-  --chalk:#F2F1FF;     /* page background (cool white, not cream) */
+  --navy:#15172e;      /* text + outlines */
+  --chalk:#f7f6f2;     /* paper */
   --white:#FFFFFF;
   --navy-soft:rgba(14,16,56,.78);   /* secondary text on light */
   --white-soft:rgba(255,255,255,.86); /* secondary text on dark/blue */

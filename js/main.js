@@ -172,7 +172,7 @@
   try {
     const script = document.currentScript;   // this file: …/js/main.js
     if (!script || !script.src) return;
-    navigator.serviceWorker.register(new URL('../sw-root.js', script.src).href, { scope: '/', updateViaCache: 'none' })
+    navigator.serviceWorker.register(new URL('../sw-root.js', script.src).href, { scope: new URL('../', script.src).pathname, updateViaCache: 'none' })
       .catch(() => { /* not https, or hosted somewhere without this file: ignore */ });
   } catch (e) { /* ignore */ }
 })();

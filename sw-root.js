@@ -23,13 +23,16 @@
 
 // App folders on this site, without trailing slash. Add any new app here.
 const APP_PATHS = ['/ngworship', '/ngwalpha'];
-const CACHE = 'ngu-site-v1';   // never starts with "songbook-": the apps never delete it, nor we theirs
-const OFFLINE_URL = '/offline.html';
+// A project Pages preview must keep its own cache and asset URLs.
+const root = new URL('./', self.location.href).pathname;
+const prefix = root === '/' ? 'ngu-site-' : 'ngu-preview:' + root + ':';
+const CACHE = prefix + 'v2';
+const OFFLINE_URL = root + 'offline.html';
 const SAVED = [
   OFFLINE_URL,
-  '/fonts/rubik-latin-wght-normal.woff2',
-  '/fonts/rubik-cyrillic-wght-normal.woff2',
-  '/fonts/rubik-cyrillic-ext-wght-normal.woff2',
+  root + 'fonts/rubik-latin-wght-normal.woff2',
+  root + 'fonts/rubik-cyrillic-wght-normal.woff2',
+  root + 'fonts/rubik-cyrillic-ext-wght-normal.woff2',
 ];
 
 self.addEventListener('install', event => {
@@ -49,7 +52,7 @@ self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     try {
       const keys = await caches.keys();
-      await Promise.all(keys.filter(k => k.startsWith('ngu-site-') && k !== CACHE).map(k => caches.delete(k)));
+      await Promise.all(keys.filter(k => k.startsWith(prefix) && k !== CACHE).map(k => caches.delete(k)));
     } catch (_) { /* nothing to clean */ }
     await self.clients.claim();
   })());
