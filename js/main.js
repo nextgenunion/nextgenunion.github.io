@@ -1,9 +1,32 @@
 /* ============================================================
    NGU SITE BEHAVIOUR
+   0. Facebook tracking URL cleanup
    1. Mobile menu
    2. Draggable photo stickers (hero + 404 page)
    3. Offline support (sw-root.js)
    ============================================================ */
+
+/* ---------- 0. Clean Facebook tracking from the visible URL ---------- */
+(function(){
+  function cleanFacebookClickId(){
+    try {
+      const url = new URL(window.location.href);
+      if (!url.searchParams.has('fbclid')) return;
+      // Keep the original encoding and order of every other query parameter.
+      const query = url.search.slice(1).split('&').filter(part =>
+        !new URLSearchParams('?' + part).has('fbclid')
+      ).join('&');
+      url.search = query ? '?' + query : '';
+      window.history.replaceState(window.history.state, '', url.href);
+    } catch (_) { /* URL cleanup must never prevent the site from working. */ }
+  }
+
+  // Let existing page-load analytics read the original landing URL first.
+  // If Meta Pixel is added later, capture attribution before this cleanup.
+  function afterLoad(){ window.setTimeout(cleanFacebookClickId, 0); }
+  if (document.readyState === 'complete') afterLoad();
+  else window.addEventListener('load', afterLoad, { once: true });
+})();
 
 /* ---------- 1. Mobile menu ---------- */
 (function(){
