@@ -26,10 +26,12 @@ const APP_PATHS = ['/ngworship', '/ngwalpha'];
 // A project Pages preview must keep its own cache and asset URLs.
 const root = new URL('./', self.location.href).pathname;
 const prefix = root === '/' ? 'ngu-site-' : 'ngu-preview:' + root + ':';
-const CACHE = prefix + 'v2';
+const CACHE = prefix + 'v3';
 const OFFLINE_URL = root + 'offline.html';
 const SAVED = [
   OFFLINE_URL,
+  root + 'images/ngu-logo.webp',
+  root + 'images/ngu-favicon.png',
   root + 'fonts/rubik-latin-wght-normal.woff2',
   root + 'fonts/rubik-cyrillic-wght-normal.woff2',
   root + 'fonts/rubik-cyrillic-ext-wght-normal.woff2',

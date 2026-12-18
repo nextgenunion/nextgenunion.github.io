@@ -42,7 +42,7 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;text-wrap:balance;}
 .nav{position:relative;z-index:100;background:var(--navy);color:white}
 .nav-inner{display:flex;align-items:center;gap:14px;max-width:1200px;margin:auto;padding:14px 32px}
 .brand{display:flex;align-items:center;gap:12px;flex-shrink:0;font-weight:700;font-size:1rem;position:relative;z-index:3}
-.brand .mark{display:grid;place-items:center;width:38px;height:38px;background:var(--sun);color:var(--navy);font-weight:900;font-size:.85rem;letter-spacing:-.03em}
+.brand .mark{display:block;flex-shrink:0;width:38px;height:38px;object-fit:contain;background:#000}
 .nav-links{display:flex;align-items:center;gap:2px;margin-left:auto}
 .nav-links a,.nav-cta{font-weight:500;font-size:.9rem;line-height:1.25;padding:7px 10px;white-space:nowrap}
 .nav-links a[aria-current]{color:var(--sun)}
