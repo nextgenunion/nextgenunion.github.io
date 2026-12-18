@@ -15,7 +15,7 @@ const NGU_PROJECTS = [
   {
     title: "Next Gen Worship",
     tag: "Цахим төсөл",
-    description: "Адвентист чуулганы дуулалын дижитал ном — дуулал хайх, үзэх боломжтой цахим хэрэгсэл.",
+    description: "Адвентист чуулганы магтан дууны дижитал ном.",
     url: "https://nextgenunion.github.io/ngworship/",
     icon: "music"
   }
