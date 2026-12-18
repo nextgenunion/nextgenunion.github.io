@@ -10,6 +10,7 @@
      description — one or two sentences
      url         — the external site this card links to
      icon        — "music" or "link" for a line icon, or one emoji
+     iconImage   — optional site-relative path to an app icon
    ============================================================ */
 const NGU_PROJECTS = [
   {
@@ -17,6 +18,7 @@ const NGU_PROJECTS = [
     tag: "Цахим төсөл",
     description: "Адвентист чуулганы магтан дууны дижитал ном.",
     url: "https://nextgenunion.github.io/ngworship/",
-    icon: "music"
+    icon: "music",
+    iconImage: "images/ngworship-app-icon.png"
   }
 ];
